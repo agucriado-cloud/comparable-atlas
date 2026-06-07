@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Comparative Atlas — Catholic · Protestant · Latter-day Saint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4efe3;
+    --paper-deep:#ebe3d2;
+    --ink:#1f1b16;
+    --ink-soft:#4a4236;
+    --ink-faint:#8a7f6c;
+    --rule:#cdbfa3;
+    --rule-soft:#ddd2bb;
+    /* tradition signatures */
+    --cath:#9a6d1f;        /* ochre gold */
+    --cath-bg:#f6ecd6;
+    --prot:#2d4a6b;        /* ink blue */
+    --prot-bg:#e3ebf2;
+    --lds:#3f6b54;         /* restoration green */
+    --lds-bg:#e2ede5;
+    --shared:#7a3b2e;      /* terracotta */
+    --shared-bg:#f3e3da;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Spectral',Georgia,serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(154,109,31,.05), transparent 38%),
+      radial-gradient(circle at 88% 82%, rgba(45,74,107,.05), transparent 40%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:60;
+    background:rgba(244,239,227,.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--rule);
+  }
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:13px 28px;max-width:1180px;margin:0 auto}
+  .brand{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.32rem;letter-spacing:.3px;display:flex;align-items:center;gap:10px}
+  .brand .mk{width:11px;height:11px;border-radius:50%;background:conic-gradient(from 0deg,var(--cath),var(--prot),var(--lds),var(--cath));box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--rule)}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{
+    font-family:'Spectral',serif;font-size:.82rem;color:var(--ink-soft);
+    text-decoration:none;padding:6px 11px;border-radius:20px;letter-spacing:.2px;
+    transition:.22s;white-space:nowrap;border:1px solid transparent;
+  }
+  nav.sections a:hover{background:var(--paper-deep);border-color:var(--rule-soft);color:var(--ink)}
+  .lang-toggle{display:flex;border:1px solid var(--rule);border-radius:22px;overflow:hidden;flex-shrink:0}
+  .lang-toggle button{
+    font-family:'Spectral',serif;font-size:.8rem;letter-spacing:.5px;
+    background:transparent;border:none;color:var(--ink-faint);
+    padding:6px 14px;cursor:pointer;transition:.2s;font-weight:500;
+  }
+  .lang-toggle button.on{background:var(--ink);color:var(--paper)}
+
+  /* ---------- hero ---------- */
+  header.hero{padding:74px 0 46px;text-align:center;position:relative}
+  .eyebrow{font-family:'Spectral',serif;font-weight:500;letter-spacing:.42em;text-transform:uppercase;font-size:.74rem;color:var(--cath);margin-bottom:22px}
+  header.hero h1{
+    font-family:'Cormorant Garamond',serif;font-weight:600;
+    font-size:clamp(2.6rem,6.4vw,4.6rem);line-height:1.02;letter-spacing:.5px;
+    margin-bottom:10px;
+  }
+  header.hero h1 .amp{font-style:italic;color:var(--ink-faint);font-weight:500}
+  .sub{font-family:'Newsreader',serif;font-style:italic;font-size:clamp(1.05rem,2.3vw,1.4rem);color:var(--ink-soft);max-width:640px;margin:18px auto 0}
+  .three-marks{display:flex;justify-content:center;gap:34px;margin-top:34px;flex-wrap:wrap}
+  .tmark{display:flex;align-items:center;gap:9px;font-family:'Spectral',serif;font-size:.92rem;letter-spacing:.04em}
+  .tmark .dot{width:13px;height:13px;border-radius:3px}
+  .tmark.c .dot{background:var(--cath)} .tmark.p .dot{background:var(--prot)} .tmark.l .dot{background:var(--lds)}
+
+  /* ---------- section frame ---------- */
+  section{padding:50px 0;border-top:1px solid var(--rule-soft)}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+  .sec-num{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.5rem;color:var(--cath);font-weight:500}
+  .sec-head h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.8rem,3.6vw,2.6rem);letter-spacing:.4px;line-height:1.1}
+  .sec-intro{font-size:1.02rem;color:var(--ink-soft);max-width:720px;margin:6px 0 30px;font-weight:300}
+
+  /* ---------- pillars ---------- */
+  .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:16px}
+  .pillar{
+    background:linear-gradient(160deg,var(--shared-bg),var(--paper));
+    border:1px solid var(--rule-soft);border-radius:3px;padding:22px 22px 24px;position:relative;overflow:hidden;
+    transition:.3s;
+  }
+  .pillar:hover{transform:translateY(-3px);box-shadow:0 14px 30px -20px rgba(31,27,22,.5);border-color:var(--shared)}
+  .pillar .pn{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2.6rem;color:var(--shared);opacity:.34;line-height:1;position:absolute;top:10px;right:16px}
+  .pillar h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.32rem;margin-bottom:8px;padding-right:36px}
+  .pillar p{font-size:.94rem;color:var(--ink-soft);font-weight:300}
+
+  /* ---------- four questions ---------- */
+  .qstack{display:flex;flex-direction:column;gap:18px}
+  .qcard{border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:var(--paper-deep)}
+  .qcard .qtop{padding:18px 24px;display:flex;gap:16px;align-items:flex-start}
+  .qcard .qmark{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:2rem;line-height:.9;color:var(--cath);flex-shrink:0}
+  .qcard h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.46rem;margin-bottom:3px}
+  .qcard .qwhy{font-size:.9rem;color:var(--ink-faint);font-style:italic;font-family:'Newsreader',serif}
+  .qrow{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule-soft)}
+  .qcell{padding:16px 20px;font-size:.92rem;font-weight:300;border-left:1px solid var(--rule-soft)}
+  .qcell:first-child{border-left:none}
+  .qcell .lbl{font-family:'Spectral',serif;font-weight:600;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:6px}
+  .qcell.c{background:var(--cath-bg)} .qcell.c .lbl{color:var(--cath)}
+  .qcell.p{background:var(--prot-bg)} .qcell.p .lbl{color:var(--prot)}
+  .qcell.l{background:var(--lds-bg)} .qcell.l .lbl{color:var(--lds)}
+
+  /* ---------- matrix ---------- */
+  .matrix-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .mfilter{font-family:'Spectral',serif;font-size:.82rem;padding:6px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft);border-radius:20px;cursor:pointer;transition:.2s;letter-spacing:.02em}
+  .mfilter:hover{border-color:var(--ink-faint)}
+  .mfilter.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .matrix{border:1px solid var(--rule);border-radius:5px;overflow:hidden;background:var(--paper)}
+  .mhead{display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr;background:var(--ink);color:var(--paper)}
+  .mhead .mh{padding:14px 18px;font-family:'Cormorant Garamond',serif;font-size:1.12rem;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+  .mhead .mh .sq{width:10px;height:10px;border-radius:2px}
+  .mhead .mh.topic{font-style:italic;color:var(--paper)}
+  .mh.c .sq{background:var(--cath)} .mh.p .sq{background:var(--prot)} .mh.l .sq{background:var(--lds)}
+  .mrow{display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr;border-top:1px solid var(--rule-soft);cursor:pointer;transition:background .18s}
+  .mrow:hover{background:var(--paper-deep)}
+  .mrow.open{background:var(--paper-deep)}
+  .mcell{padding:14px 18px;font-size:.9rem;font-weight:300;border-left:1px solid var(--rule-soft);display:flex;align-items:center}
+  .mcell:first-child{border-left:none}
+  .mcell.topic{font-family:'Spectral',serif;font-weight:600;font-size:.96rem;color:var(--ink);justify-content:space-between;gap:8px}
+  .mcell.topic .chev{color:var(--ink-faint);font-size:.8rem;transition:transform .25s}
+  .mrow.open .chev{transform:rotate(90deg)}
+  .mdetail{display:none;border-top:1px dashed var(--rule);background:linear-gradient(180deg,var(--paper-deep),var(--paper))}
+  .mdetail.show{display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr}
+  .mdetail .dcell{padding:16px 18px;font-size:.88rem;font-weight:300;border-left:1px solid var(--rule-soft);color:var(--ink-soft)}
+  .mdetail .dcell:first-child{border-left:none}
+  .mdetail .dcell.topic{font-style:italic;color:var(--ink-faint);font-family:'Newsreader',serif}
+  .mdetail .dcell.c{background:rgba(154,109,31,.06)} 
+  .mdetail .dcell.p{background:rgba(45,74,107,.06)} 
+  .mdetail .dcell.l{background:rgba(63,107,84,.06)}
+
+  /* ---------- tradition profiles ---------- */
+  .profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .profile{border-radius:5px;overflow:hidden;border:1px solid var(--rule);background:var(--paper);display:flex;flex-direction:column}
+  .profile .ptop{padding:22px 24px 18px;color:#fff;position:relative;overflow:hidden}
+  .profile .ptop h3{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.7rem;line-height:1.05}
+  .profile .ptop .pmeta{font-size:.82rem;opacity:.9;margin-top:4px;font-weight:300;font-family:'Spectral',serif}
+  .profile.c .ptop{background:linear-gradient(135deg,var(--cath),#7c5616)}
+  .profile.p .ptop{background:linear-gradient(135deg,var(--prot),#1d3149)}
+  .profile.l .ptop{background:linear-gradient(135deg,var(--lds),#2c4d3b)}
+  .profile .pbody{padding:20px 24px 24px;flex:1}
+  .profile .pbody h4{font-family:'Spectral',serif;font-weight:600;font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-faint);margin:16px 0 9px}
+  .profile .pbody h4:first-child{margin-top:0}
+  .profile ul{list-style:none}
+  .profile li{font-size:.9rem;font-weight:300;color:var(--ink-soft);padding-left:16px;position:relative;margin-bottom:7px}
+  .profile li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%}
+  .profile.c li::before{background:var(--cath)} .profile.p li::before{background:var(--prot)} .profile.l li::before{background:var(--lds)}
+  .profile .model{font-family:'Newsreader',serif;font-style:italic;font-size:.96rem;color:var(--ink);border-left:3px solid;padding:4px 0 4px 14px;margin-top:4px}
+  .profile.c .model{border-color:var(--cath)} .profile.p .model{border-color:var(--prot)} .profile.l .model{border-color:var(--lds)}
+
+  /* ---------- timeline ---------- */
+  .timeline{position:relative;padding-left:8px}
+  .tline{position:absolute;left:30px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--cath),var(--prot),var(--lds))}
+  .tevent{position:relative;padding:0 0 34px 72px}
+  .tevent:last-child{padding-bottom:0}
+  .tdot{position:absolute;left:22px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--paper);border:3px solid var(--cath);z-index:2}
+  .tevent:nth-child(3) .tdot{border-color:var(--prot)}
+  .tevent:nth-child(4) .tdot{border-color:var(--lds)}
+  .tyear{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:1.05rem;color:var(--cath)}
+  .tevent:nth-child(3) .tyear{color:var(--prot)} .tevent:nth-child(4) .tyear{color:var(--lds)}
+  .tevent h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.5rem;margin:2px 0 8px}
+  .tevent p{font-size:.95rem;color:var(--ink-soft);font-weight:300;max-width:760px;margin-bottom:10px}
+  .tviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
+  .tview{font-size:.85rem;font-weight:300;padding:11px 14px;border-radius:4px;border:1px solid var(--rule-soft)}
+  .tview .tvl{font-family:'Spectral',serif;font-weight:600;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:4px}
+  .tview.c{background:var(--cath-bg)} .tview.c .tvl{color:var(--cath)}
+  .tview.p{background:var(--prot-bg)} .tview.p .tvl{color:var(--prot)}
+  .tview.l{background:var(--lds-bg)} .tview.l .tvl{color:var(--lds)}
+
+  /* ---------- mental models ---------- */
+  .mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+  .mm-col{border-top:3px solid;padding-top:16px}
+  .mm-col.c{border-color:var(--cath)} .mm-col.p{border-color:var(--prot)} .mm-col.l{border-color:var(--lds)}
+  .mm-col h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.4rem;margin-bottom:14px}
+  .mm-col.c h3{color:var(--cath)} .mm-col.p h3{color:var(--prot)} .mm-col.l h3{color:var(--lds)}
+  .mm{margin-bottom:14px}
+  .mm .mmt{font-family:'Spectral',serif;font-weight:600;font-size:.95rem;margin-bottom:2px}
+  .mm p{font-size:.88rem;font-weight:300;color:var(--ink-soft)}
+
+  /* ---------- glossary ---------- */
+  .gsearch{width:100%;max-width:340px;font-family:'Spectral',serif;font-size:.95rem;padding:10px 16px;border:1px solid var(--rule);border-radius:24px;background:var(--paper);color:var(--ink);margin-bottom:22px;outline:none;transition:.2s}
+  .gsearch:focus{border-color:var(--cath);box-shadow:0 0 0 3px rgba(154,109,31,.12)}
+  .glossary{columns:2;column-gap:34px}
+  .gterm{break-inside:avoid;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--rule-soft)}
+  .gterm dt{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.18rem;margin-bottom:2px}
+  .gterm dd{font-size:.88rem;font-weight:300;color:var(--ink-soft)}
+
+  /* ---------- closing ---------- */
+  .closing{text-align:center;padding:30px 0 8px}
+  .closing .key-q{font-family:'Newsreader',serif;font-style:italic;font-size:clamp(1.3rem,3vw,1.9rem);line-height:1.4;max-width:780px;margin:0 auto 26px;color:var(--ink)}
+  .closing .key-q span{color:var(--cath);font-weight:500}
+  .ans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:8px;text-align:left}
+  .ans{padding:18px 20px;border-radius:5px;border:1px solid var(--rule-soft)}
+  .ans .al{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.2rem;margin-bottom:5px}
+  .ans p{font-size:.9rem;font-weight:300;color:var(--ink-soft)}
+  .ans.c{background:var(--cath-bg)} .ans.c .al{color:var(--cath)}
+  .ans.p{background:var(--prot-bg)} .ans.p .al{color:var(--prot)}
+  .ans.l{background:var(--lds-bg)} .ans.l .al{color:var(--lds)}
+
+  footer{border-top:1px solid var(--rule);padding:30px 0 60px;text-align:center;color:var(--ink-faint);font-size:.84rem;font-weight:300}
+  footer .fdisc{max-width:680px;margin:0 auto 10px;font-style:italic;font-family:'Newsreader',serif}
+
+  .hl{background:linear-gradient(transparent 62%,rgba(154,109,31,.22) 62%);padding:0 1px}
+
+  @media(max-width:880px){
+    nav.sections{display:none}
+    .glossary{columns:1}
+    .qrow,.mhead,.mrow,.mdetail.show{grid-template-columns:1fr}
+    .mhead{display:none}
+    .mcell,.qcell{border-left:none;border-top:1px solid var(--rule-soft)}
+    .mcell:first-child,.qcell:first-child{border-top:none}
+    .mcell.topic{background:var(--ink);color:var(--paper)}
+    .mcell.topic .chev{color:var(--paper)}
+    .mdetail .dcell{border-left:none;border-top:1px solid var(--rule-soft)}
+    .mcell::before,.dcell::before{content:attr(data-trad);font-family:'Spectral';font-weight:600;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;margin-right:8px;opacity:.6}
+    .mcell.topic::before{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="mk"></span><span data-i="brand">The Comparative Atlas</span></div>
+    <nav class="sections" id="navlinks"></nav>
+    <div class="lang-toggle">
+      <button id="btn-en" class="on" onclick="setLang('en')">EN</button>
+      <button id="btn-es" onclick="setLang('es')">ES</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero wrap">
+  <div class="eyebrow" data-i="eyebrow">Comparative Theology · A Field Map</div>
+  <h1><span data-i="h1a">Catholic</span> <span class="amp">·</span> <span data-i="h1b">Protestant</span> <span class="amp">·</span> <span data-i="h1c">Latter-day Saint</span></h1>
+  <p class="sub" data-i="sub">Three answers to one question — mapped side by side, from shared foundations to the breaks that divided them.</p>
+  <div class="three-marks">
+    <div class="tmark c"><span class="dot"></span><span data-i="m1">Rome &amp; the sacraments</span></div>
+    <div class="tmark p"><span class="dot"></span><span data-i="m2">Scripture &amp; faith alone</span></div>
+    <div class="tmark l"><span class="dot"></span><span data-i="m3">Restoration &amp; living prophets</span></div>
+  </div>
+</header>
+
+<main class="wrap" id="main"></main>
+
+<footer class="wrap">
+  <p class="fdisc" data-i="disc">A study map describing what each tradition teaches, presented neutrally for understanding — not an endorsement of any one position.</p>
+  <p data-i="foot">Built as a companion to the 24-hour reading guide.</p>
+</footer>
+
+<script>
+// ============== DATA (bilingual) ==============
+const DATA = {
+  nav: {
+    en:["Shared Core","Four Questions","The Map","Profiles","History","Mental Models","Glossary"],
+    es:["Base Común","Cuatro Preguntas","El Mapa","Perfiles","Historia","Modelos Mentales","Glosario"]
+  },
+  pillarsHead:{en:"What All Three Share",es:"Lo Que Las Tres Comparten"},
+  pillarsIntro:{
+    en:"Before the differences, the common bedrock. Understand these six and the disagreements suddenly make sense — every dispute is a fight over how to build on this shared ground.",
+    es:"Antes de las diferencias, la base común. Comprende estos seis y los desacuerdos cobran sentido — cada disputa es una pelea sobre cómo construir sobre este terreno compartido."
+  },
+  pillars:[
+    {t:{en:"One Personal God",es:"Un Dios Personal"},d:{en:"A single God who is not an abstract force but a being who knows, cares, and communicates.",es:"Un solo Dios que no es una fuerza abstracta sino un ser que conoce, cuida y se comunica."}},
+    {t:{en:"Christ at the Center",es:"Cristo en el Centro"},d:{en:"His life, death, and resurrection are the pivotal event of history — not merely a good teacher.",es:"Su vida, muerte y resurrección son el evento central de la historia — no solo un buen maestro."}},
+    {t:{en:"The Bible as Scripture",es:"La Biblia como Escritura"},d:{en:"The Old and New Testaments are authoritative. They differ on what else counts — but never on this.",es:"El Antiguo y Nuevo Testamento son autoritativos. Difieren en qué más cuenta — pero nunca en esto."}},
+    {t:{en:"Sin & the Need for Rescue",es:"El Pecado y la Necesidad de Rescate"},d:{en:"Humanity is in a broken state that willpower alone cannot mend; something external is required.",es:"La humanidad está en un estado quebrantado que la sola voluntad no puede reparar; se requiere algo externo."}},
+    {t:{en:"Prayer",es:"La Oración"},d:{en:"Direct communication with God is possible and expected. God is not unreachable.",es:"La comunicación directa con Dios es posible y esperada. Dios no es inalcanzable."}},
+    {t:{en:"An Afterlife That Matters",es:"Un Más Allá Que Importa"},d:{en:"Moral choices echo beyond death. This life carries eternal weight in all three.",es:"Las decisiones morales resuenan más allá de la muerte. Esta vida tiene peso eterno en las tres."}}
+  ],
+  qHead:{en:"The Four Questions That Divide Them",es:"Las Cuatro Preguntas Que Las Dividen"},
+  qIntro:{
+    en:"Once the foundation is shared, everything splits along four fault lines. Carry these as you read, study, or talk with anyone from these traditions.",
+    es:"Una vez compartida la base, todo se divide en cuatro líneas de falla. Llévalas contigo al leer, estudiar o hablar con alguien de estas tradiciones."
+  },
+  questions:[
+    {q:{en:"Where does truth come from?",es:"¿De dónde viene la verdad?"},
+     why:{en:"The most important question — every other difference flows downstream of this one.",es:"La pregunta más importante — cada otra diferencia fluye de esta."},
+     c:{en:"Bible + Sacred Tradition + the Pope, who interprets with authority.",es:"Biblia + Tradición Sagrada + el Papa, que interpreta con autoridad."},
+     p:{en:"The Bible alone (sola scriptura). Every believer may read and interpret it.",es:"Solo la Biblia (sola scriptura). Todo creyente puede leerla e interpretarla."},
+     l:{en:"Bible + three more scriptures + a living prophet receiving revelation today.",es:"Biblia + tres escrituras más + un profeta viviente que recibe revelación hoy."}},
+    {q:{en:"What exactly is God?",es:"¿Qué es exactamente Dios?"},
+     why:{en:"How you picture God reshapes prayer, worship, and human identity itself.",es:"Cómo imaginas a Dios redefine la oración, el culto y la identidad humana."},
+     c:{en:"The Trinity: one being, three persons, purely spiritual (defined at Nicaea, 325).",es:"La Trinidad: un ser, tres personas, puramente espiritual (definido en Nicea, 325)."},
+     p:{en:"The same Trinity — one being, three persons, co-equal and eternal.",es:"La misma Trinidad — un ser, tres personas, coiguales y eternas."},
+     l:{en:"Three separate beings, unified in purpose. The Father has a physical body.",es:"Tres seres separados, unidos en propósito. El Padre tiene un cuerpo físico."}},
+    {q:{en:"How are you saved?",es:"¿Cómo eres salvo?"},
+     why:{en:"The practical heart of each faith — what you actually do about the human condition.",es:"El corazón práctico de cada fe — qué haces realmente ante la condición humana."},
+     c:{en:"Faith + sacraments + works, with the Church mediating grace.",es:"Fe + sacramentos + obras, con la Iglesia mediando la gracia."},
+     p:{en:"Faith alone (sola fide). Grace received directly, no institutional middleman.",es:"Solo la fe (sola fide). La gracia se recibe directamente, sin intermediario."},
+     l:{en:"Faith + covenants + ordinances, toward multiple degrees of glory.",es:"Fe + convenios + ordenanzas, hacia múltiples grados de gloria."}},
+    {q:{en:"Is the Church still intact?",es:"¿Sigue intacta la Iglesia?"},
+     why:{en:"This single answer decides whether each tradition reforms, recovers, or rebuilds.",es:"Esta sola respuesta decide si cada tradición reforma, recupera o reconstruye."},
+     c:{en:"Yes — unbroken from Peter through an unbroken line of popes.",es:"Sí — ininterrumpida desde Pedro a través de una línea continua de papas."},
+     p:{en:"It drifted and was corrupted; the Reformation recovered the original truth.",es:"Se desvió y corrompió; la Reforma recuperó la verdad original."},
+     l:{en:"It collapsed entirely after the apostles; restored in 1830.",es:"Colapsó por completo tras los apóstoles; restaurada en 1830."}}
+  ],
+  mapHead:{en:"The Map — Point by Point",es:"El Mapa — Punto por Punto"},
+  mapIntro:{
+    en:"The quick comparison, expanded. Tap any row to open the deeper detail behind each tradition's position.",
+    es:"La comparación rápida, ampliada. Toca cualquier fila para abrir el detalle detrás de la posición de cada tradición."
+  },
+  filters:{
+    en:{all:"All",authority:"Authority",god:"God",salv:"Salvation",practice:"Practice",hist:"History"},
+    es:{all:"Todo",authority:"Autoridad",god:"Dios",salv:"Salvación",practice:"Práctica",hist:"Historia"}
+  },
+  cols:{
+    topic:{en:"Topic",es:"Tema"},
+    c:{en:"Catholic",es:"Católica"},
+    p:{en:"Protestant",es:"Protestante"},
+    l:{en:"Latter-day Saint",es:"SUD"}
+  },
+  rows:[
+    {cat:"authority",topic:{en:"Scripture",es:"Escritura"},
+      c:{en:"Bible + Tradition + Pope",es:"Biblia + Tradición + Papa"},
+      p:{en:"The Bible alone",es:"Solo la Biblia"},
+      l:{en:"Bible + 3 books + living prophet",es:"Biblia + 3 libros + profeta viviente"},
+      dc:{en:"The Magisterium — the Pope and bishops in union — interprets Scripture authoritatively. Tradition carries equal weight to the written word.",es:"El Magisterio — el Papa y los obispos en unión — interpreta la Escritura con autoridad. La Tradición tiene igual peso que la palabra escrita."},
+      dp:{en:"No council or leader holds final interpretive authority over the text. The plain reading, accessible to all, governs.",es:"Ningún concilio o líder tiene autoridad interpretativa final sobre el texto. La lectura llana, accesible a todos, gobierna."},
+      dl:{en:"The Book of Mormon, Doctrine & Covenants, and Pearl of Great Price stand alongside the Bible, with ongoing prophetic revelation.",es:"El Libro de Mormón, Doctrina y Convenios y la Perla de Gran Precio se suman a la Biblia, con revelación profética continua."}},
+    {cat:"god",topic:{en:"Trinity",es:"Trinidad"},
+      c:{en:"One being, three persons",es:"Un ser, tres personas"},
+      p:{en:"One being, three persons",es:"Un ser, tres personas"},
+      l:{en:"Three separate beings",es:"Tres seres separados"},
+      dc:{en:"The Nicene formulation: Father, Son, and Spirit share one divine substance — distinct persons, one God.",es:"La formulación nicena: Padre, Hijo y Espíritu comparten una sustancia divina — personas distintas, un solo Dios."},
+      dp:{en:"Inherited from Nicaea and affirmed, though Protestants resist giving councils authority equal to Scripture.",es:"Heredada de Nicea y afirmada, aunque los protestantes resisten dar a los concilios autoridad igual a la Escritura."},
+      dl:{en:"The Godhead is three distinct beings unified in purpose, not substance — a direct departure from Nicene theology.",es:"La Deidad son tres seres distintos unidos en propósito, no en sustancia — una desviación directa de la teología nicena."}},
+    {cat:"god",topic:{en:"God's form",es:"Forma de Dios"},
+      c:{en:"Purely spiritual",es:"Puramente espiritual"},
+      p:{en:"Purely spiritual",es:"Puramente espiritual"},
+      l:{en:"The Father has a body",es:"El Padre tiene cuerpo"},
+      dc:{en:"God is immaterial spirit — infinite, without physical form, the uncreated source of all being.",es:"Dios es espíritu inmaterial — infinito, sin forma física, fuente increada de todo ser."},
+      dp:{en:"Same classical view: God is spirit, transcendent and without body.",es:"La misma visión clásica: Dios es espíritu, trascendente y sin cuerpo."},
+      dl:{en:"God the Father has a perfected, glorified body of flesh and bone; this anchors the doctrine of human potential.",es:"Dios el Padre tiene un cuerpo perfeccionado y glorificado de carne y hueso; esto ancla la doctrina del potencial humano."}},
+    {cat:"god",topic:{en:"Human potential",es:"Potencial humano"},
+      c:{en:"Saved creatures",es:"Criaturas salvas"},
+      p:{en:"Saved creatures",es:"Criaturas salvas"},
+      l:{en:"Potential gods (exaltation)",es:"Potenciales dioses (exaltación)"},
+      dc:{en:"Humans are redeemed creatures who share in God's life through grace, yet the creator–creature line is absolute.",es:"Los humanos son criaturas redimidas que participan de la vida de Dios por gracia, pero la línea creador–criatura es absoluta."},
+      dp:{en:"Saved by grace and adopted as children of God, but never becoming God in nature.",es:"Salvos por gracia y adoptados como hijos de Dios, pero sin llegar a ser Dios en naturaleza."},
+      dl:{en:"Through covenant faithfulness, humans may progress toward becoming like God — called exaltation.",es:"Mediante la fidelidad al convenio, los humanos pueden progresar hacia llegar a ser como Dios — llamado exaltación."}},
+    {cat:"salv",topic:{en:"Salvation",es:"Salvación"},
+      c:{en:"Faith + sacraments + works",es:"Fe + sacramentos + obras"},
+      p:{en:"Faith alone",es:"Solo la fe"},
+      l:{en:"Faith + covenants + ordinances",es:"Fe + convenios + ordenanzas"},
+      dc:{en:"Grace flows through the sacramental life of the Church and is lived out in works of love.",es:"La gracia fluye por la vida sacramental de la Iglesia y se vive en obras de amor."},
+      dp:{en:"Salvation is a gift received by faith alone; good works flow from it but never earn it.",es:"La salvación es un regalo recibido por sola fe; las buenas obras fluyen de ella pero nunca la ganan."},
+      dl:{en:"Faith, repentance, and saving ordinances combine with enduring covenant life toward the highest glory.",es:"Fe, arrepentimiento y ordenanzas salvadoras se combinan con la vida de convenio hacia la gloria más alta."}},
+    {cat:"practice",topic:{en:"Sacraments",es:"Sacramentos"},
+      c:{en:"Seven, channels of grace",es:"Siete, canales de gracia"},
+      p:{en:"Two, mostly symbolic",es:"Dos, mayormente simbólicos"},
+      l:{en:"Ordinances, incl. temple rites",es:"Ordenanzas, incl. ritos del templo"},
+      dc:{en:"Baptism, Eucharist, Confirmation, Reconciliation, Anointing, Marriage, Holy Orders genuinely convey grace.",es:"Bautismo, Eucaristía, Confirmación, Reconciliación, Unción, Matrimonio y Órdenes transmiten gracia real."},
+      dp:{en:"Most keep Baptism and Communion as obedient signs of an inward reality, not grace-bearing rites.",es:"La mayoría conserva Bautismo y Comunión como signos obedientes de una realidad interior, no ritos que portan gracia."},
+      dl:{en:"Baptism, the sacrament, and temple ordinances — including work performed for the dead by proxy.",es:"Bautismo, la Santa Cena y ordenanzas del templo — incluyendo obra por los muertos por representación."}},
+    {cat:"salv",topic:{en:"Afterlife",es:"Más allá"},
+      c:{en:"Heaven / Purgatory / Hell",es:"Cielo / Purgatorio / Infierno"},
+      p:{en:"Heaven / Hell",es:"Cielo / Infierno"},
+      l:{en:"Three degrees of glory",es:"Tres grados de gloria"},
+      dc:{en:"Purgatory purifies souls not yet ready for the full presence of God before they enter heaven.",es:"El Purgatorio purifica a las almas aún no listas para la plena presencia de Dios antes del cielo."},
+      dp:{en:"A simpler binary: eternal communion with God, or separation from him.",es:"Un binario más simple: comunión eterna con Dios, o separación de él."},
+      dl:{en:"Celestial, terrestrial, and telestial kingdoms reward differing degrees of faithfulness.",es:"Los reinos celestial, terrestre y telestial recompensan distintos grados de fidelidad."}},
+    {cat:"authority",topic:{en:"New revelation",es:"Nueva revelación"},
+      c:{en:"Through Pope & councils",es:"Por el Papa y concilios"},
+      p:{en:"No — the Bible is complete",es:"No — la Biblia está completa"},
+      l:{en:"Yes — through the living prophet",es:"Sí — por el profeta viviente"},
+      dc:{en:"Doctrine develops: understanding deepens over time, but no new public revelation after the apostles.",es:"La doctrina se desarrolla: la comprensión se profundiza, pero no hay nueva revelación pública tras los apóstoles."},
+      dp:{en:"The canon is closed. God speaks through the existing Word, not new prophets.",es:"El canon está cerrado. Dios habla por la Palabra existente, no por nuevos profetas."},
+      dl:{en:"God continues to reveal through a living prophet; the canon remains open.",es:"Dios sigue revelando por medio de un profeta viviente; el canon permanece abierto."}},
+    {cat:"practice",topic:{en:"Role of Mary",es:"Papel de María"},
+      c:{en:"Mother of God, intercessor",es:"Madre de Dios, intercesora"},
+      p:{en:"Honored, not intercessor",es:"Honrada, no intercesora"},
+      l:{en:"Respected, not central",es:"Respetada, no central"},
+      dc:{en:"Mary and the saints intercede for the living; she holds a unique place in devotion.",es:"María y los santos interceden por los vivos; ella ocupa un lugar único en la devoción."},
+      dp:{en:"Honored as the mother of Jesus, but prayer goes to God alone, not through her.",es:"Honrada como madre de Jesús, pero la oración va solo a Dios, no a través de ella."},
+      dl:{en:"Revered as a faithful woman and mother of the Savior, without an intercessory role.",es:"Reverenciada como mujer fiel y madre del Salvador, sin un papel intercesor."}},
+    {cat:"practice",topic:{en:"Baptism for the dead",es:"Bautismo por los muertos"},
+      c:{en:"No",es:"No"},
+      p:{en:"No",es:"No"},
+      l:{en:"Yes — by proxy in temples",es:"Sí — por representación en templos"},
+      dc:{en:"Rejected; salvation is not transferred to the dead through living proxies.",es:"Rechazado; la salvación no se transfiere a los muertos por representantes vivos."},
+      dp:{en:"Rejected; each person responds to God in their own lifetime.",es:"Rechazado; cada persona responde a Dios en su propia vida."},
+      dl:{en:"The living are baptized on behalf of ancestors who never heard the gospel, who may then accept it.",es:"Los vivos se bautizan por antepasados que nunca oyeron el evangelio, quienes pueden aceptarlo."}},
+    {cat:"practice",topic:{en:"Clergy",es:"Clero"},
+      c:{en:"Ordained celibate priests",es:"Sacerdotes ordenados célibes"},
+      p:{en:"Varies widely",es:"Varía ampliamente"},
+      l:{en:"Lay male priesthood",es:"Sacerdocio laico masculino"},
+      dc:{en:"A sacramental priesthood ordained through apostolic succession, set apart from the laity.",es:"Un sacerdocio sacramental ordenado por sucesión apostólica, separado de los laicos."},
+      dp:{en:"From formal ordained ministry to fully lay-led congregations, depending on the denomination.",es:"Desde ministerio ordenado formal hasta congregaciones dirigidas por laicos, según la denominación."},
+      dl:{en:"Worthy male members hold priesthood offices; congregations are led by unpaid lay leaders.",es:"Miembros varones dignos ocupan oficios del sacerdocio; las congregaciones son dirigidas por líderes laicos no remunerados."}},
+    {cat:"hist",topic:{en:"Church history",es:"Historia de la Iglesia"},
+      c:{en:"Unbroken since Peter",es:"Ininterrumpida desde Pedro"},
+      p:{en:"Drifted, then reformed",es:"Se desvió, luego se reformó"},
+      l:{en:"Collapsed, then restored (1830)",es:"Colapsó, luego restaurada (1830)"},
+      dc:{en:"An unbroken institution carrying Christ's authority through every century to the present.",es:"Una institución ininterrumpida que lleva la autoridad de Cristo por cada siglo hasta hoy."},
+      dp:{en:"The medieval church strayed from Scripture; the Reformation recovered, not invented, the gospel.",es:"La iglesia medieval se apartó de la Escritura; la Reforma recuperó, no inventó, el evangelio."},
+      dl:{en:"True authority was lost after the apostles (the Great Apostasy) and restored through Joseph Smith.",es:"La verdadera autoridad se perdió tras los apóstoles (la Gran Apostasía) y se restauró por José Smith."}}
+  ],
+  profilesHead:{en:"The Three Up Close",es:"Las Tres de Cerca"},
+  profilesIntro:{en:"Each tradition on its own terms — its claims, its inner logic, and where to start reading.",es:"Cada tradición en sus propios términos — sus afirmaciones, su lógica interna y por dónde empezar a leer."},
+  profiles:[
+    {cls:"c",name:{en:"Catholicism",es:"Catolicismo"},meta:{en:"Oldest continuous church · 1.3 billion",es:"Iglesia continua más antigua · 1.300 millones"},
+     beliefs:{en:["The Pope holds teaching authority for the whole Church.","Seven sacraments are real channels of grace.","The Eucharist truly becomes Christ's body and blood.","Mary and the saints intercede; Purgatory purifies."],es:["El Papa tiene autoridad de enseñanza para toda la Iglesia.","Siete sacramentos son canales reales de gracia.","La Eucaristía se convierte verdaderamente en el cuerpo y sangre de Cristo.","María y los santos interceden; el Purgatorio purifica."]},
+     model:{en:"God built a visible, authoritative Church to carry his truth through history. To be right with God is to be in communion with it.",es:"Dios edificó una Iglesia visible y autoritativa para llevar su verdad por la historia. Estar bien con Dios es estar en comunión con ella."},
+     texts:{en:["Gospel of John","Catechism (Compendium)","Romans 5–8"],es:["Evangelio de Juan","Catecismo (Compendio)","Romanos 5–8"]}},
+    {cls:"p",name:{en:"Protestantism",es:"Protestantismo"},meta:{en:"A family of traditions · since 1517",es:"Una familia de tradiciones · desde 1517"},
+     beliefs:{en:["Sola scriptura — the Bible is the final authority.","Sola fide — faith alone saves.","The priesthood of all believers: direct access to God.","Usually two symbolic sacraments; the canon is closed."],es:["Sola scriptura — la Biblia es la autoridad final.","Sola fide — solo la fe salva.","El sacerdocio de todos los creyentes: acceso directo a Dios.","Usualmente dos sacramentos simbólicos; el canon está cerrado."]},
+     model:{en:"God speaks directly through his Word to every person. The Church helps, but cannot stand between a soul and God.",es:"Dios habla directamente por su Palabra a cada persona. La Iglesia ayuda, pero no puede interponerse entre un alma y Dios."},
+     texts:{en:["Gospel of Mark","Galatians","Luther, Freedom of a Christian"],es:["Evangelio de Marcos","Gálatas","Lutero, La Libertad de un Cristiano"]}},
+    {cls:"l",name:{en:"Latter-day Saints",es:"Santos de los Últimos Días"},meta:{en:"Restorationist · founded 1830 · 17 million",es:"Restauracionista · fundada 1830 · 17 millones"},
+     beliefs:{en:["The Great Apostasy: the original church fell entirely.","The Restoration through the prophet Joseph Smith.","Added scripture stands beside the Bible.","A living prophet leads; humans can progress toward godhood."],es:["La Gran Apostasía: la iglesia original cayó por completo.","La Restauración por el profeta José Smith.","Escritura añadida se suma a la Biblia.","Un profeta viviente dirige; los humanos pueden progresar hacia la divinidad."]},
+     model:{en:"The original church was lost and rebuilt from the foundation. The Book of Mormon is a second witness of Christ beside the Bible.",es:"La iglesia original se perdió y fue reconstruida desde los cimientos. El Libro de Mormón es un segundo testigo de Cristo junto a la Biblia."},
+     texts:{en:["1 Nephi – Mosiah","Alma 32","3 Nephi 11–18"],es:["1 Nefi – Mosíah","Alma 32","3 Nefi 11–18"]}}
+  ],
+  histHead:{en:"Three Breaks That Made Three Churches",es:"Tres Rupturas Que Crearon Tres Iglesias"},
+  histIntro:{en:"You don't need to be a historian — just these three turning points. Each tradition reads them very differently.",es:"No necesitas ser historiador — solo estos tres puntos de inflexión. Cada tradición los lee muy distinto."},
+  events:[
+    {year:{en:"325 AD",es:"325 d.C."},name:{en:"The Council of Nicaea",es:"El Concilio de Nicea"},
+     body:{en:"Bishops gathered to settle one question: is Jesus fully God, or a created being? They affirmed that he shares the Father's substance — and the Nicene Creed was born.",es:"Los obispos se reunieron para zanjar una pregunta: ¿es Jesús plenamente Dios, o un ser creado? Afirmaron que comparte la sustancia del Padre — y nació el Credo de Nicea."},
+     c:{en:"The Church faithfully clarifying truth.",es:"La Iglesia clarificando fielmente la verdad."},
+     p:{en:"Correct on the Trinity, but councils don't outrank Scripture.",es:"Correcto sobre la Trinidad, pero los concilios no superan a la Escritura."},
+     l:{en:"The moment apostasy became official — truth overwritten by philosophy.",es:"El momento en que la apostasía se hizo oficial — verdad sobrescrita por filosofía."}},
+    {year:{en:"1517",es:"1517"},name:{en:"The Protestant Reformation",es:"La Reforma Protestante"},
+     body:{en:"Martin Luther challenged the sale of indulgences and argued salvation cannot be bought or earned — only received by faith. A reform attempt became a permanent split.",es:"Martín Lutero desafió la venta de indulgencias y argumentó que la salvación no se compra ni se gana — solo se recibe por fe. Un intento de reforma se volvió división permanente."},
+     c:{en:"A painful rupture of the Church's unity.",es:"Una dolorosa ruptura de la unidad de la Iglesia."},
+     p:{en:"The recovery of the gospel and of Scripture's authority.",es:"La recuperación del evangelio y de la autoridad de la Escritura."},
+     l:{en:"A sincere step, but still without restored authority.",es:"Un paso sincero, pero aún sin autoridad restaurada."}},
+    {year:{en:"1820",es:"1820"},name:{en:"Joseph Smith's First Vision",es:"La Primera Visión de José Smith"},
+     body:{en:"A 14-year-old, confused by competing churches, prayed to ask which was true. He reported that God and Christ appeared and told him none were — and that he would help restore the original church.",es:"Un joven de 14 años, confundido por las iglesias rivales, oró para preguntar cuál era verdadera. Relató que Dios y Cristo se le aparecieron y le dijeron que ninguna lo era — y que él ayudaría a restaurar la iglesia original."},
+     c:{en:"Not recognized; outside apostolic authority.",es:"No reconocido; fuera de la autoridad apostólica."},
+     p:{en:"Not recognized; the canon is closed.",es:"No reconocido; el canon está cerrado."},
+     l:{en:"The hinge of everything — the Restoration begins here.",es:"El eje de todo — la Restauración comienza aquí."}}
+  ],
+  mmHead:{en:"How Each Tradition Thinks",es:"Cómo Piensa Cada Tradición"},
+  mmIntro:{en:"Beneath the beliefs sit the lenses — the habits of mind that shape how each reads everything else.",es:"Bajo las creencias están las lentes — los hábitos mentales que moldean cómo cada una lee todo lo demás."},
+  mentalModels:[
+    {cls:"c",name:{en:"Catholic",es:"Católica"},items:[
+      {t:{en:"The Church as Body",es:"La Iglesia como Cuerpo"},d:{en:"Not an organization but a living organism — the body of Christ on earth.",es:"No una organización sino un organismo vivo — el cuerpo de Cristo en la tierra."}},
+      {t:{en:"Sacramental Reality",es:"Realidad Sacramental"},d:{en:"Matter carries grace; the physical world is a vehicle for the divine.",es:"La materia porta gracia; el mundo físico es vehículo de lo divino."}},
+      {t:{en:"Development of Doctrine",es:"Desarrollo de la Doctrina"},d:{en:"Truth doesn't change, but understanding of it deepens across centuries.",es:"La verdad no cambia, pero su comprensión se profundiza con los siglos."}},
+      {t:{en:"Communion",es:"Comunión"},d:{en:"Sin is isolation; salvation is reintegration with God and others.",es:"El pecado es aislamiento; la salvación es reintegración con Dios y los demás."}}
+    ]},
+    {cls:"p",name:{en:"Protestant",es:"Protestante"},items:[
+      {t:{en:"Scripture as Final Court",es:"La Escritura como Tribunal Final"},d:{en:"When tradition and the Bible conflict, the Bible always wins.",es:"Cuando tradición y Biblia chocan, la Biblia siempre gana."}},
+      {t:{en:"Direct Access",es:"Acceso Directo"},d:{en:"A farmer stands as close to God as any priest. No mediator needed.",es:"Un campesino está tan cerca de Dios como cualquier sacerdote. Sin mediador."}},
+      {t:{en:"Justified & Sinful at Once",es:"Justificado y Pecador a la Vez"},d:{en:"Luther's insight: fully forgiven and fully broken, held in tension.",es:"La intuición de Lutero: plenamente perdonado y plenamente quebrantado, en tensión."}},
+      {t:{en:"Cheap vs. Costly Grace",es:"Gracia Barata vs. Costosa"},d:{en:"Forgiveness without change, versus grace that transforms a life.",es:"Perdón sin cambio, frente a la gracia que transforma una vida."}}
+    ]},
+    {cls:"l",name:{en:"Latter-day Saint",es:"SUD"},items:[
+      {t:{en:"The Covenant Cycle",es:"El Ciclo del Convenio"},d:{en:"Faithfulness brings prosperity; pride brings collapse. History's pattern.",es:"La fidelidad trae prosperidad; el orgullo trae colapso. El patrón de la historia."}},
+      {t:{en:"Agency is Sacred",es:"La Agencia es Sagrada"},d:{en:"God will not compel. Every soul must choose; knowledge raises the stakes.",es:"Dios no obliga. Cada alma debe elegir; el conocimiento eleva lo que está en juego."}},
+      {t:{en:"Continuing Revelation",es:"Revelación Continua"},d:{en:"God still speaks; the canon is open and adapts to each era.",es:"Dios aún habla; el canon está abierto y se adapta a cada era."}},
+      {t:{en:"Eternal Progression",es:"Progresión Eterna"},d:{en:"Souls existed before birth and keep developing toward becoming like God.",es:"Las almas existieron antes de nacer y siguen desarrollándose hacia ser como Dios."}}
+    ]}
+  ],
+  glossHead:{en:"Essential Vocabulary",es:"Vocabulario Esencial"},
+  glossIntro:{en:"The words that appear on every page. Search to filter.",es:"Las palabras que aparecen en cada página. Busca para filtrar."},
+  searchPlaceholder:{en:"Filter terms…",es:"Filtrar términos…"},
+  glossary:[
+    {t:{en:"Atonement",es:"Expiación"},d:{en:"The act by which Christ's death repairs the broken bond between God and humanity.",es:"El acto por el cual la muerte de Cristo repara el vínculo roto entre Dios y la humanidad."}},
+    {t:{en:"Covenant",es:"Convenio"},d:{en:"A binding promise between God and his people, with conditions — the structure of the whole Bible.",es:"Una promesa vinculante entre Dios y su pueblo, con condiciones — la estructura de toda la Biblia."}},
+    {t:{en:"Grace",es:"Gracia"},d:{en:"Unearned favor from God. All agree it exists; they disagree on how it is received.",es:"Favor inmerecido de Dios. Todos coinciden en que existe; difieren en cómo se recibe."}},
+    {t:{en:"Sacrament / Ordinance",es:"Sacramento / Ordenanza"},d:{en:"A ritual act with spiritual meaning. Catholics count seven; most Protestants two; LDS call theirs ordinances.",es:"Un acto ritual con significado espiritual. Los católicos cuentan siete; la mayoría de protestantes dos; los SUD llaman ordenanzas a los suyos."}},
+    {t:{en:"Sola Scriptura",es:"Sola Scriptura"},d:{en:"\"Scripture alone\" — the Protestant principle that the Bible is the sole final authority.",es:"\"Solo la Escritura\" — el principio protestante de que la Biblia es la única autoridad final."}},
+    {t:{en:"Sola Fide",es:"Sola Fide"},d:{en:"\"Faith alone\" — that faith, not works or sacraments, is what saves.",es:"\"Solo la fe\" — que la fe, no las obras ni los sacramentos, es lo que salva."}},
+    {t:{en:"Trinity",es:"Trinidad"},d:{en:"God as one being in three persons. Held by Catholics and Protestants; rejected by LDS.",es:"Dios como un ser en tres personas. Sostenida por católicos y protestantes; rechazada por los SUD."}},
+    {t:{en:"The Fall",es:"La Caída"},d:{en:"Genesis 3 — Adam and Eve's disobedience, introducing sin and death into human experience.",es:"Génesis 3 — la desobediencia de Adán y Eva, que introduce pecado y muerte en la experiencia humana."}},
+    {t:{en:"Great Apostasy",es:"Gran Apostasía"},d:{en:"The LDS teaching that the original church fell completely after the apostles, requiring restoration.",es:"La enseñanza SUD de que la iglesia original cayó por completo tras los apóstoles, exigiendo restauración."}},
+    {t:{en:"Priesthood",es:"Sacerdocio"},d:{en:"Authority to act in God's name. Catholics ordain clergy; Protestants say all believers are priests; LDS hold a lay priesthood.",es:"Autoridad para actuar en nombre de Dios. Los católicos ordenan clero; los protestantes dicen que todos los creyentes son sacerdotes; los SUD tienen un sacerdocio laico."}},
+    {t:{en:"Exaltation",es:"Exaltación"},d:{en:"The LDS term for the highest salvation — becoming fully like God in nature and glory.",es:"El término SUD para la salvación más alta — llegar a ser plenamente como Dios en naturaleza y gloria."}},
+    {t:{en:"Purgatory",es:"Purgatorio"},d:{en:"Catholic teaching: a purifying state after death before heaven. Rejected by Protestants and LDS.",es:"Enseñanza católica: un estado purificador tras la muerte antes del cielo. Rechazado por protestantes y SUD."}},
+    {t:{en:"Prophet",es:"Profeta"},d:{en:"One who speaks for God. All accept biblical prophets; LDS believe prophets lead the Church today.",es:"Alguien que habla por Dios. Todos aceptan a los profetas bíblicos; los SUD creen que los profetas dirigen la Iglesia hoy."}},
+    {t:{en:"Typology",es:"Tipología"},d:{en:"Reading Old Testament events and people as symbols pointing forward to Christ.",es:"Leer eventos y personas del Antiguo Testamento como símbolos que apuntan a Cristo."}},
+    {t:{en:"Theosis / Deification",es:"Theosis / Deificación"},d:{en:"Becoming like God. Eastern Orthodoxy has a version; LDS take it most literally.",es:"Llegar a ser como Dios. La Ortodoxia Oriental tiene una versión; los SUD la toman más literalmente."}}
+  ],
+  closingQ:{
+    en:["How does each tradition handle the gap between ","what God wants"," and what humans actually do?"],
+    es:["¿Cómo maneja cada tradición la brecha entre ","lo que Dios quiere"," y lo que los humanos realmente hacen?"]
+  },
+  answers:[
+    {cls:"c",l:{en:"Catholic",es:"Católica"},p:{en:"Through the Church and its sacraments, which dispense grace.",es:"Por la Iglesia y sus sacramentos, que dispensan la gracia."}},
+    {cls:"p",l:{en:"Protestant",es:"Protestante"},p:{en:"Through grace received by faith alone, directly from God.",es:"Por la gracia recibida por sola fe, directamente de Dios."}},
+    {cls:"l",l:{en:"Latter-day Saint",es:"SUD"},p:{en:"Through covenants, ordinances, and ongoing revelation.",es:"Por convenios, ordenanzas y revelación continua."}}
+  ]
+};
+
+let LANG='en';
+
+// ============== RENDER ==============
+function t(o){return o[LANG];}
+
+function render(){
+  const m=document.getElementById('main');
+  m.innerHTML='';
+  // nav
+  const navIds=['shared','questions','map','profiles','history','models','glossary'];
+  document.getElementById('navlinks').innerHTML=
+    DATA.nav[LANG].map((n,i)=>`<a href="#${navIds[i]}">${n}</a>`).join('');
+
+  // SHARED PILLARS
+  m.innerHTML+=`<section id="shared">
+    <div class="sec-head"><span class="sec-num">I</span><h2>${t(DATA.pillarsHead)}</h2></div>
+    <p class="sec-intro">${t(DATA.pillarsIntro)}</p>
+    <div class="pillars">${DATA.pillars.map((p,i)=>`
+      <div class="pillar"><span class="pn">${i+1}</span><h3>${t(p.t)}</h3><p>${t(p.d)}</p></div>`).join('')}
+    </div></section>`;
+
+  // FOUR QUESTIONS
+  m.innerHTML+=`<section id="questions">
+    <div class="sec-head"><span class="sec-num">II</span><h2>${t(DATA.qHead)}</h2></div>
+    <p class="sec-intro">${t(DATA.qIntro)}</p>
+    <div class="qstack">${DATA.questions.map((q,i)=>`
+      <div class="qcard">
+        <div class="qtop"><span class="qmark">${i+1}</span>
+          <div><h3>${t(q.q)}</h3><div class="qwhy">${t(q.why)}</div></div></div>
+        <div class="qrow">
+          <div class="qcell c"><span class="lbl">${t(DATA.cols.c)}</span>${t(q.c)}</div>
+          <div class="qcell p"><span class="lbl">${t(DATA.cols.p)}</span>${t(q.p)}</div>
+          <div class="qcell l"><span class="lbl">${t(DATA.cols.l)}</span>${t(q.l)}</div>
+        </div></div>`).join('')}
+    </div></section>`;
+
+  // MAP / MATRIX
+  const f=DATA.filters[LANG];
+  m.innerHTML+=`<section id="map">
+    <div class="sec-head"><span class="sec-num">III</span><h2>${t(DATA.mapHead)}</h2></div>
+    <p class="sec-intro">${t(DATA.mapIntro)}</p>
+    <div class="matrix-controls" id="mfilters">
+      ${Object.entries(f).map(([k,v],i)=>`<button class="mfilter ${k==='all'?'on':''}" data-f="${k}">${v}</button>`).join('')}
+    </div>
+    <div class="matrix">
+      <div class="mhead">
+        <div class="mh topic">${t(DATA.cols.topic)}</div>
+        <div class="mh c"><span class="sq"></span>${t(DATA.cols.c)}</div>
+        <div class="mh p"><span class="sq"></span>${t(DATA.cols.p)}</div>
+        <div class="mh l"><span class="sq"></span>${t(DATA.cols.l)}</div>
+      </div>
+      <div id="mrows">${DATA.rows.map((r,i)=>matrixRow(r,i)).join('')}</div>
+    </div></section>`;
+
+  // PROFILES
+  m.innerHTML+=`<section id="profiles">
+    <div class="sec-head"><span class="sec-num">IV</span><h2>${t(DATA.profilesHead)}</h2></div>
+    <p class="sec-intro">${t(DATA.profilesIntro)}</p>
+    <div class="profiles">${DATA.profiles.map(pr=>`
+      <div class="profile ${pr.cls}">
+        <div class="ptop"><h3>${t(pr.name)}</h3><div class="pmeta">${t(pr.meta)}</div></div>
+        <div class="pbody">
+          <h4>${LANG==='en'?'Core Beliefs':'Creencias Centrales'}</h4>
+          <ul>${t(pr.beliefs).map(b=>`<li>${b}</li>`).join('')}</ul>
+          <h4>${LANG==='en'?'Mental Model':'Modelo Mental'}</h4>
+          <div class="model">${t(pr.model)}</div>
+          <h4>${LANG==='en'?'Start Reading':'Empieza a Leer'}</h4>
+          <ul>${t(pr.texts).map(x=>`<li>${x}</li>`).join('')}</ul>
+        </div></div>`).join('')}
+    </div></section>`;
+
+  // HISTORY TIMELINE
+  m.innerHTML+=`<section id="history">
+    <div class="sec-head"><span class="sec-num">V</span><h2>${t(DATA.histHead)}</h2></div>
+    <p class="sec-intro">${t(DATA.histIntro)}</p>
+    <div class="timeline"><div class="tline"></div>
+      ${DATA.events.map(e=>`
+        <div class="tevent"><div class="tdot"></div>
+          <div class="tyear">${t(e.year)}</div>
+          <h3>${t(e.name)}</h3>
+          <p>${t(e.body)}</p>
+          <div class="tviews">
+            <div class="tview c"><span class="tvl">${t(DATA.cols.c)}</span>${t(e.c)}</div>
+            <div class="tview p"><span class="tvl">${t(DATA.cols.p)}</span>${t(e.p)}</div>
+            <div class="tview l"><span class="tvl">${t(DATA.cols.l)}</span>${t(e.l)}</div>
+          </div></div>`).join('')}
+    </div></section>`;
+
+  // MENTAL MODELS
+  m.innerHTML+=`<section id="models">
+    <div class="sec-head"><span class="sec-num">VI</span><h2>${t(DATA.mmHead)}</h2></div>
+    <p class="sec-intro">${t(DATA.mmIntro)}</p>
+    <div class="mm-grid">${DATA.mentalModels.map(col=>`
+      <div class="mm-col ${col.cls}"><h3>${t(col.name)}</h3>
+        ${col.items.map(it=>`<div class="mm"><div class="mmt">${t(it.t)}</div><p>${t(it.d)}</p></div>`).join('')}
+      </div>`).join('')}
+    </div></section>`;
+
+  // GLOSSARY
+  m.innerHTML+=`<section id="glossary">
+    <div class="sec-head"><span class="sec-num">VII</span><h2>${t(DATA.glossHead)}</h2></div>
+    <p class="sec-intro">${t(DATA.glossIntro)}</p>
+    <input class="gsearch" id="gsearch" placeholder="${t(DATA.searchPlaceholder)}" oninput="filterGloss()">
+    <dl class="glossary" id="glosslist">${DATA.glossary.map(g=>
+      `<div class="gterm"><dt>${t(g.t)}</dt><dd>${t(g.d)}</dd></div>`).join('')}
+    </dl></section>`;
+
+  // CLOSING
+  const cq=DATA.closingQ[LANG];
+  m.innerHTML+=`<section class="closing">
+    <p class="key-q">${cq[0]}<span>${cq[1]}</span>${cq[2]}</p>
+    <div class="ans-grid">${DATA.answers.map(a=>`
+      <div class="ans ${a.cls}"><div class="al">${t(a.l)}</div><p>${t(a.p)}</p></div>`).join('')}
+    </div></section>`;
+
+  wireMatrix();
+}
+
+function matrixRow(r,i){
+  return `<div class="mrow" data-cat="${r.cat}" data-i="${i}">
+      <div class="mcell topic">${t(r.topic)}<span class="chev">▶</span></div>
+      <div class="mcell" data-trad="${t(DATA.cols.c)}">${t(r.c)}</div>
+      <div class="mcell" data-trad="${t(DATA.cols.p)}">${t(r.p)}</div>
+      <div class="mcell" data-trad="${t(DATA.cols.l)}">${t(r.l)}</div>
+    </div>
+    <div class="mdetail" data-d="${i}">
+      <div class="dcell topic">${LANG==='en'?'In depth':'En profundidad'}</div>
+      <div class="dcell c" data-trad="${t(DATA.cols.c)}">${t(r.dc)}</div>
+      <div class="dcell p" data-trad="${t(DATA.cols.p)}">${t(r.dp)}</div>
+      <div class="dcell l" data-trad="${t(DATA.cols.l)}">${t(r.dl)}</div>
+    </div>`;
+}
+
+function wireMatrix(){
+  document.querySelectorAll('.mrow').forEach(row=>{
+    row.addEventListener('click',()=>{
+      const i=row.dataset.i;
+      const det=document.querySelector(`.mdetail[data-d="${i}"]`);
+      const open=det.classList.contains('show');
+      det.classList.toggle('show',!open);
+      row.classList.toggle('open',!open);
+    });
+  });
+  document.querySelectorAll('.mfilter').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.mfilter').forEach(b=>b.classList.remove('on'));
+      btn.classList.add('on');
+      const f=btn.dataset.f;
+      document.querySelectorAll('.mrow').forEach(row=>{
+        const show=(f==='all'||row.dataset.cat===f);
+        row.style.display=show?'':'none';
+        const det=document.querySelector(`.mdetail[data-d="${row.dataset.i}"]`);
+        if(!show){det.classList.remove('show');row.classList.remove('open');}
+        det.style.display=show?(det.classList.contains('show')?'grid':'none'):'none';
+      });
+    });
+  });
+}
+
+function filterGloss(){
+  const q=document.getElementById('gsearch').value.toLowerCase();
+  document.querySelectorAll('#glosslist .gterm').forEach(el=>{
+    el.style.display=el.textContent.toLowerCase().includes(q)?'':'none';
+  });
+}
+
+function setLang(l){
+  LANG=l;
+  document.getElementById('btn-en').classList.toggle('on',l==='en');
+  document.getElementById('btn-es').classList.toggle('on',l==='es');
+  document.documentElement.lang=l;
+  // static hero bits
+  const i=(id,o)=>{const el=document.querySelector(`[data-i="${id}"]`);if(el)el.textContent=o[l];};
+  i('brand',{en:"The Comparative Atlas",es:"El Atlas Comparativo"});
+  i('eyebrow',{en:"Comparative Theology · A Field Map",es:"Teología Comparada · Un Mapa de Campo"});
+  i('h1a',{en:"Catholic",es:"Católica"});
+  i('h1b',{en:"Protestant",es:"Protestante"});
+  i('h1c',{en:"Latter-day Saint",es:"Santos de los Últimos Días"});
+  i('sub',{en:"Three answers to one question — mapped side by side, from shared foundations to the breaks that divided them.",es:"Tres respuestas a una pregunta — trazadas lado a lado, desde las bases comunes hasta las rupturas que las dividieron."});
+  i('m1',{en:"Rome & the sacraments",es:"Roma y los sacramentos"});
+  i('m2',{en:"Scripture & faith alone",es:"Escritura y sola fe"});
+  i('m3',{en:"Restoration & living prophets",es:"Restauración y profetas vivientes"});
+  i('disc',{en:"A study map describing what each tradition teaches, presented neutrally for understanding — not an endorsement of any one position.",es:"Un mapa de estudio que describe lo que enseña cada tradición, presentado de forma neutral para comprender — no un respaldo a ninguna posición."});
+  i('foot',{en:"Built as a companion to the 24-hour reading guide.",es:"Creado como complemento de la guía de lectura de 24 horas."});
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
